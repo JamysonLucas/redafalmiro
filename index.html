@@ -20,21 +20,40 @@
 
     <div class="main-container">
         <main class="search-section">
-            <div class="welcome-text">
-                <h2>Repositório Digital Almiro de França</h2>
-                <p>Encontre Trabalhos de Conclusão de Curso (TCC) desenvolvidos por nossos estudantes.</p>
-            </div>
-
-            <div class="search-group">
-                <div class="search-input-wrapper">
-                    <input type="text" id="inputPesquisa" placeholder="Digite termos, temas ou palavras-chave contidas no TCC...">
+            <!-- ===== VIEW: BUSCA ===== -->
+            <div id="viewBusca">
+                <div class="welcome-text">
+                    <h2>Repositório Digital Almiro de França</h2>
+                    <p>Encontre Trabalhos de Conclusão de Curso (TCC) desenvolvidos por nossos estudantes.</p>
                 </div>
-                <button class="btn-search" onclick="dispararBusca()">Pesquisar</button>
+
+                <div class="search-group">
+                    <div class="search-input-wrapper">
+                        <input type="text" id="inputPesquisa" placeholder="Digite termos, temas ou palavras-chave contidas no TCC...">
+                    </div>
+                    <button class="btn-search" onclick="dispararBusca()">Pesquisar</button>
+                </div>
+
+                <div class="filtros">
+                    <select id="filtroAno">
+                        <option value="">Todos os anos</option>
+                    </select>
+                    <select id="filtroOrientador">
+                        <option value="">Todos os orientadores</option>
+                    </select>
+                    <button type="button" id="btnLimparFiltros" class="btn-limpar-filtros" hidden>✕ Limpar filtros</button>
+                </div>
+
+                <div id="status" class="status-message">Digite um termo acima para iniciar a varredura no acervo.</div>
+
+                <div id="listaResultados" class="results-container"></div>
             </div>
 
-            <div id="status" class="status-message">Digite um termo acima para iniciar a varredura no acervo.</div>
-            
-            <div id="listaResultados" class="results-container"></div>
+            <!-- ===== VIEW: DETALHE DO TCC ===== -->
+            <div id="viewDetalhe" hidden>
+                <button type="button" class="btn-voltar" onclick="fecharDetalhe()">← Voltar para a busca</button>
+                <div id="conteudoDetalhe"></div>
+            </div>
         </main>
 
         <aside class="sidebar">
