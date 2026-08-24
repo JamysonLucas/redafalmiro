@@ -158,6 +158,7 @@ function linhaParaTCC(linha) {
         ano: valorColuna(linha, 'ano de conclusao', 'ano'),
         palavrasChave: valorColuna(linha, 'palavras-chave', 'palavras chave'),
         link: valorColuna(linha, 'anexe', 'tcc aqui', 'link do arquivo', 'drive'),
+        resumo: valorColuna(linha, 'resumo'),
         carimbo: valorColuna(linha, 'carimbo de data'),
     };
 }
@@ -477,8 +478,16 @@ function renderizarDetalhe(tcc) {
         .filter(Boolean);
 
     const tagsHtml = tags.length
-        ? tags.map(tag => `<button type="button" class="tag-palavra-chave" onclick="pesquisarPorTag('${escapeAtributo(tag)}')">${escapeHTML(tag)}</button>`).join('')
+        ? tags.map(tag => {
+            const tagEscapada = escapeAtributo(tag);
+            return `<button type="button" class="tag-palavra-chave" onclick="pesquisarPorTag('${tagEscapada}')">${escapeHTML(tag)}</button>`;
+          }).join('')
         : '<span class="detalhe-info-linha">Nenhuma palavra-chave cadastrada.</span>';
+
+    // Tratamento de texto para o resumo
+    const textoResumo = tcc.resumo && tcc.resumo.trim() !== '' 
+        ? escapeHTML(tcc.resumo) 
+        : 'Nenhum resumo disponibilizado para este trabalho.';
 
     container.innerHTML = `
         <div class="detalhe-chip-ano">${escapeHTML(tcc.ano || 'Ano não informado')}</div>
@@ -487,6 +496,11 @@ function renderizarDetalhe(tcc) {
         <div class="detalhe-info">
             <div class="detalhe-info-linha"><strong>Autor${tcc.autores.length > 1 ? 'es' : ''}:</strong> ${escapeHTML(tcc.nomesAutores)}</div>
             <div class="detalhe-info-linha"><strong>Orientação:</strong> ${escapeHTML(tcc.orientador)}</div>
+        </div>
+
+        <div class="detalhe-secao-titulo">Resumo</div>
+        <div class="detalhe-resumo-caixa">
+            <p>${textoResumo}</p>
         </div>
 
         <div class="detalhe-secao-titulo">Palavras-chave</div>
@@ -524,5 +538,7 @@ function escapeHTML(texto) {
 }
 
 function escapeAtributo(texto) {
-    return (texto || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    return (texto || '')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }

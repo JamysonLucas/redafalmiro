@@ -523,6 +523,24 @@
             font-size: 0.95rem;
         }
 
+        /* BLOCO DO RESUMO DO TCC */
+        .detalhe-resumo-caixa {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary); /* Destaque elegante na lateral esquerda */
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .detalhe-resumo-caixa p {
+            font-size: 0.98rem;
+            color: var(--text-main);
+            line-height: 1.6; /* Aumenta a altura da linha para facilitar a leitura de textos longos */
+            text-align: justify; /* Alinhamento justificado padrão para resumos acadêmicos */
+            white-space: pre-line; /* Respeita as quebras de parágrafo que o aluno fez no formulário */
+        }
+
         .btn-access {
             background-color: var(--primary-light);
             color: var(--primary);
