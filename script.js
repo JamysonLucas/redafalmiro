@@ -472,10 +472,7 @@ function fecharDetalhe(opcoes = {}) {
 function renderizarDetalhe(tcc) {
     const container = document.getElementById('conteudoDetalhe');
 
-    const tags = (tcc.palavrasChave || '')
-        .split(',')
-        .map(t => t.trim())
-        .filter(Boolean);
+    const tags = separarPalavrasChave(tcc.palavrasChave);
 
     const tagsHtml = tags.length
         ? tags.map(tag => {
@@ -511,6 +508,15 @@ function renderizarDetalhe(tcc) {
             <button type="button" class="btn-referencia" onclick="copiarReferenciaDetalhe()">📋 Copiar referência (ABNT)</button>
         </div>
     `;
+}
+
+// Aceita palavras-chave separadas por vírgula (formato legado) ou
+// ponto e vírgula (formato ABNT usado no TCC).
+function separarPalavrasChave(texto) {
+    return (texto || '')
+        .split(/[;,]/)
+        .map(tag => tag.trim())
+        .filter(Boolean);
 }
 
 // Clicar numa palavra-chave da página de detalhe volta pra busca já
