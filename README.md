@@ -1,3 +1,5 @@
+<img width="1920" height="481" alt="REDAF (1)" src="https://github.com/user-attachments/assets/7756ebef-a84f-49f4-90dc-fe765b9dff1e" />
+
 # 📚 REDAF — Repositório Digital Almiro de França
 
 ![Status](https://img.shields.io/badge/status-em%20produção-brightgreen)
