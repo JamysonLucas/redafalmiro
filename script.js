@@ -14,6 +14,31 @@ const CURSO = "Agroecologia";
 
 const MESES_ABREVIADOS = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 
+const SUFIXOS_PARENTESCO = [
+    'FILHO', 'FILHA', 'NETO', 'NETA',
+    'JÚNIOR', 'JUNIOR', 'JR', 'JR.',
+    'SOBRINHO', 'SOBRINHA', 'SEGUNDO', 'TERCEIRO'
+];
+
+function formatarAutorABNT(nomeCompleto) {
+    const partes = (nomeCompleto || '').trim().split(/\s+/).filter(Boolean);
+    if (partes.length === 0) return '';
+    if (partes.length === 1) return partes[0].toUpperCase();
+
+    const ultimo = partes[partes.length - 1];
+    const ehSufixo = SUFIXOS_PARENTESCO.includes(ultimo.toUpperCase());
+
+    if (ehSufixo && partes.length >= 3) {
+        const sobrenome = `${partes[partes.length - 2]} ${ultimo}`.toUpperCase();
+        const restante = partes.slice(0, -2).join(' ');
+        return `${sobrenome}, ${restante}`;
+    }
+
+    const sobrenome = ultimo.toUpperCase();
+    const restante = partes.slice(0, -1).join(' ');
+    return `${sobrenome}, ${restante}`;
+}
+
 const MIN_CARACTERES_BUSCA = 2;
 
 let TODOS_OS_TCCS = [];
@@ -144,16 +169,22 @@ async function carregarDados() {
 // objeto TCC pronto para busca e exibição.
 function linhaParaTCC(linha) {
     const autores = [1, 2, 3]
-        .map(n => ({
-            nome: valorColuna(linha, `nome do autor ${n}`),
-            sobrenome: valorColuna(linha, `sobrenome do autor ${n}`),
-        }))
-        .filter(a => a.nome && a.sobrenome);
+        .map(n => {
+            // Tenta ler o novo campo único primeiro
+            const completo = valorColuna(linha, `nome completo do autor ${n}`, `autor ${n}`);
+            if (completo) return completo;
+
+            // Compatibilidade com TCCs antigos (Nome e Sobrenome separados)
+            const nome = valorColuna(linha, `nome do autor ${n}`);
+            const sobrenome = valorColuna(linha, `sobrenome do autor ${n}`);
+            return [nome, sobrenome].filter(Boolean).join(' ');
+        })
+        .filter(Boolean);
 
     return {
         titulo: valorColuna(linha, 'titulo do tcc', 'titulo'),
         autores,
-        nomesAutores: autores.map(a => `${a.nome} ${a.sobrenome}`).join(', '),
+        nomesAutores: autores.join(', '),
         orientador: valorColuna(linha, 'orientador'),
         ano: valorColuna(linha, 'ano de conclusao', 'ano'),
         palavrasChave: valorColuna(linha, 'palavras-chave', 'palavras chave'),
@@ -395,7 +426,7 @@ function renderizarResultados(resultados, termo) {
 // ======================================================================
 function montarReferenciaABNT(tcc) {
     const autoresFormatados = tcc.autores
-        .map(a => `${a.sobrenome.toUpperCase()}, ${a.nome}`)
+        .map(nomeCompleto => formatarAutorABNT(nomeCompleto))
         .join('; ');
 
     const hoje = new Date();
