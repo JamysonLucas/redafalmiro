@@ -392,10 +392,6 @@ function renderizarResultados(resultados, termo) {
                     <div class="tcc-meta">Autores: ${escapeHTML(tcc.nomesAutores)} <br> Orientação: ${escapeHTML(tcc.orientador)}</div>
                 </div>
             </div>
-            <div class="tcc-acoes">
-                <a href="${escapeAtributo(tcc.link)}" target="_blank" rel="noopener" class="btn-access">Visualizar</a>
-                <button type="button" class="btn-referencia" onclick="copiarReferencia(${indice}, ${termo ? `'${escapeAtributo(termo)}'` : 'null'})">📋 Referência</button>
-            </div>
         `;
 
         // O card inteiro abre o detalhe, mas os botões/links de dentro dele
